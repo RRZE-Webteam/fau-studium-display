@@ -380,48 +380,49 @@ if (in_array('videos', $items) && ! empty($data[ 'videos' ])) {
 if (in_array('admission_requirements_application', $items)) {
     $admission_requirements      = [];
     $application_process_buttons = [];
+    $admission_more = [];
     if ( ! empty($data[ 'adm_req_bachelor_teaching' ][0])) {
-        $bt_url = $data[ 'adm_req_bachelor_teaching' ][0][ 'link_url' ];
+        $bt_url = $data[ 'adm_req_bachelor_teaching' ][0][ 'link_url' ] ?? '';
         $bt_link_text = !empty($data[ 'adm_req_bachelor_teaching' ][0][ 'link_text' ]) ? $data[ 'adm_req_bachelor_teaching' ][0][ 'link_text' ] : $data[ 'adm_req_bachelor_teaching' ][0][ 'name' ];
         if (!empty($bt_url)) {
             $bt_link_text = '<a href="' . $bt_url . '">' . $bt_link_text . '</a>';
         }
         $admission_requirements[ 'bachelor_teaching' ] = $labels[ '1st_semester' ] . ': ' . $bt_link_text;
+        $admission_more['bachelor_teaching'] =  '<a href="' . $bt_url . '">' . __('Application for the first semester – German applicants', 'fau-studium-display') . '</a><br />' . __('Information on standard application and enrolment deadlines', 'fau-studium-display');
         $application_process_buttons[] = [
             'text' => $labels[ 'how_to_apply_1st_semester' ],
             'url'  => $bt_url,
         ];
     }
     if ( ! empty($data[ 'adm_req_bachelor_teaching_higher' ] [0])) {
-        $bth_url = $data['adm_req_bachelor_teaching'][0]['link_url'];
+        $bth_url = $data['adm_req_bachelor_teaching'][0]['link_url'] ??'';
         $bth_link_text = !empty($data[ 'adm_req_bachelor_teaching_higher' ][0][ 'link_text' ]) ? $data[ 'adm_req_bachelor_teaching_higher' ][0][ 'link_text' ] : $data[ 'adm_req_bachelor_teaching_higher' ][0][ 'name' ];
         if (!empty($bth_url)) {
             $bth_link_text = '<a href="' . $bth_url . '">' . $bth_link_text . '</a>';
         }
         $admission_requirements[ 'teaching_degree_higher_semester' ] = $labels[ 'higher_semesters' ] . ': ' . $bth_link_text;
+        $admission_more['bachelor_teaching_higher'] =  '<a href="' . $bth_url . '">' . __('Application for a higher semester – German applicants', 'fau-studium-display') . '</a><br />' . __('Information on admission requirements and the application process for entry into a higher semester', 'fau-studium-display');
         $application_process_buttons[] = [
             'text' => $labels[ 'how_to_apply_higher_semester' ],
             'url'  => $bth_url,
         ];
     }
     if ( ! empty($data[ 'adm_req_master' ])) {
-        $m_url = $data[ 'adm_req_master' ][0][ 'link_url' ];
+        $m_url = $data[ 'adm_req_master' ][0][ 'link_url' ] ?? '';
         $m_link_text = !empty($data[ 'adm_req_master' ][0][ 'link_text' ]) ? $data[ 'adm_req_master' ][0][ 'link_text' ] : $data[ 'adm_req_master' ][0][ 'name' ];
         if (!empty($m_url)) {
             $m_link_text = '<a href="' . $m_url . '">' . $m_link_text . '</a>';
         }
         $admission_requirements[ 'master' ] = 'Master: ' . $m_link_text;
+        $admission_more['master'] =  '<a href="' . $m_url . '">' . __('Application for the Master’s degree program – German applicants', 'fau-studium-display') . '</a><br />' . __('Information on standard application and enrolment deadlines', 'fau-studium-display');
         $application_process_buttons[]      = [
             'text' => $labels[ 'how_to_apply' ],
             'url'  => $m_url,
         ];
     }
-    /*if ( ! empty($data[ 'notes_for_international_applicants' ][ 'link_url' ])) {
-        $application_process_buttons[] = [
-            'text' => $labels[ 'how_to_apply_internationals' ],
-            'url'  => $data[ 'notes_for_international_applicants' ][ 'link_url' ],
-        ];
-    }*/
+    if ( ! empty($strings['links'][ 'notes_for_international_applicants' ][ 'link_url' ])) {
+        $admission_more['internationals'] = '<a href="' . $strings['links'][ 'notes_for_international_applicants' ][ 'link_url' ] . '">' . $strings['links'][ 'notes_for_international_applicants' ][ 'link_text' ] . '</a><br />' . __('Information on applications, proof of language proficiency, deadlines, fees and other requirements', 'fau-studium-display');
+    }
 
     if (empty($data[ 'application_periods' ])) {
         $deadlines = [];
@@ -468,6 +469,17 @@ if (in_array('admission_requirements_application', $items)) {
             .$strings['links']['fees_for_internationals']['text'];
     }
 
+    if (!empty($data['adm_req_bachelor_teaching'][0]['name'])
+        && (str_contains($data['adm_req_bachelor_teaching'][0]['name'], 'Eignungsprüfung') || str_contains($data['adm_req_bachelor_teaching'][0]['name'], 'Aptitude test'))) {
+        $admission_details[] = '<h4>' . __('Aptitude assessment procedure (EFV)', 'fau-studium-display') . '</h4>'
+            . '<p>' . ($data[ 'adm_req_bachelor_teaching' ][ 0 ][ 'description' ] ?? $data[ 'adm_req_bachelor_teaching' ][ 0 ][ 'name' ]) . '</p>';
+    }
+    if (!empty($data['adm_req_bachelor_teaching'][0]['name'])
+        && (str_contains($data['adm_req_bachelor_teaching'][0]['name'], 'Voranmeldeverfahren') || str_contains($data['adm_req_bachelor_teaching'][0]['name'], 'Advance registration'))) {
+        $admission_details[] = '<h4>' . __('Advance registration (Uni-VOR)', 'fau-studium-display') . '</h4>'
+            . '<p>' . ($data['adm_req_bachelor_teaching'][0]['description'] ?? $data['adm_req_bachelor_teaching'][0]['name']) . '</p>';
+    }
+
     if (!empty($data['details_and_notes'])) {
         $admission_details[] = '<h4>' . __('Additional information', 'fau-studium-display') . '</h4>'
             .$data['details_and_notes'];
@@ -478,7 +490,8 @@ if (in_array('admission_requirements_application', $items)) {
          || ! empty($deadlines)
          || ! empty($language_skills)
          || ! empty($content_related_master_requirements)
-         || ! empty($admission_details)) {
+         || ! empty($admission_details)
+         || ! empty($admission_more)) {
         $admission_requirements_application_title = ($labels[ 'application_for_program' ] ?? 'application_for_program');
         $admission_requirements_application_id    = sanitize_title($admission_requirements_application_title);
         $admission_requirements_application       .= '<div class="program-admission width-small"><h2>' . ($labels[ 'admission_requirements_application' ] ?? 'admission_requirements_application') . '</h2>';
@@ -538,29 +551,21 @@ if (in_array('admission_requirements_application', $items)) {
             }
         }
 
+        if (!empty($admission_more)) {
+            $admission_requirements_application .= '<h3>' . __('Further information', 'fau-studium-display') . '</h3>';
+            if (!empty($strings['links']['admission_more_info_intro']['text'])) {
+                $admission_requirements_application .= $strings['links']['admission_more_info_intro']['text'];
+            }
+            $admission_requirements_application .= '<ul class="wp-block-list">';
+            foreach ($admission_more as $more) {
+                $admission_requirements_application .= '<li>' . $more . '</li>';
+            }
+            $admission_requirements_application .= '</ul>';
+
+        }
+
         $attributes = [];
         $attributes = array_column($data['attribute'], 'name');
-        if ( ! in_array(
-                'Weiterbildungs-/berufsbegleitender Studiengang',
-                $attributes
-            ) && ! empty($application_process_buttons)) {
-            $how_to_apply_buttons = '';
-            foreach ($application_process_buttons as $button) {
-                $how_to_apply_buttons .= '<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a href="' . $button[ 'url' ] . '" class="wp-block-button__link wp-element-button">' . $button[ 'text' ] . '</a></div><!-- /wp:button --></div><!-- /wp:buttons -->';
-            }
-            $admission_requirements_application .= '<h3>' . __('More information', 'fau-studium-display') . '</h3>' . do_blocks($how_to_apply_buttons);
-            /*$admission_requirements_application .= do_blocks(
-                '<!-- wp:buttons -->
-            <div class="wp-block-buttons"><!-- wp:button -->
-            <div class="wp-block-button"><a href="' . $constants[ 'how-to-apply-link' ] . '" class="wp-block-button__link wp-element-button">' . ($labels[ 'how_to_apply' ] ?? 'how_to_apply') . '</a></div>
-            <!-- /wp:button --></div>
-            <!-- /wp:buttons --><!-- wp:buttons -->
-            <div class="wp-block-buttons"><!-- wp:button -->
-            <div class="wp-block-button"><a href="' . ($data[ 'notes_for_international_applicants' ][ 'link_url' ] ?? '') . '" class="wp-block-button__link wp-element-button">' . ($labels[ 'how_to_apply_internationals' ] ?? 'how_to_apply_internationals') . '</a></div>
-            <!-- /wp:button --></div>
-            <!-- /wp:buttons -->'
-            );*/
-        }
         $admission_requirements_application .= '</div>';
     }
 } else {
