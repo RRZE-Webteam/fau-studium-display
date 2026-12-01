@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2025-06-12 12:41+0000\n"
-"PO-Revision-Date: 2026-11-30 16:14+0000\n"
+"PO-Revision-Date: 2026-12-01 16:08+0000\n"
 "Language: de_DE_formal\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Loco https://localise.biz/\n"
@@ -70,7 +70,7 @@ msgstr "Archiv-Ansicht"
 msgid "Are you sure you want to delete %d selected degree programs?"
 msgstr "Möchten Sie wirklich %d Studiengänge löschen?"
 
-#: templates/degree-program-full.php:979
+#: templates/degree-program-full.php:973
 msgid "available"
 msgstr "dual studieren"
 
@@ -84,11 +84,11 @@ msgctxt "block title"
 msgid "FAU-Studium Display"
 msgstr "FAU-Studium Display"
 
-#: templates/degree-program-full.php:972
+#: templates/degree-program-full.php:966
 msgid "Close ties"
 msgstr "Enge Verknüpfung"
 
-#: templates/degree-program-full.php:976
+#: templates/degree-program-full.php:970
 msgid "Cooperative bachelor's program"
 msgstr "Bachelorverbundstudium"
 
@@ -112,7 +112,7 @@ msgstr "Studiengangs-Seitennummerierung"
 msgid "Degree Programs"
 msgstr "Studiengänge"
 
-#: templates/degree-program-full.php:967
+#: templates/degree-program-full.php:961
 msgid "degree programs"
 msgstr "Studiengänge"
 
@@ -199,7 +199,7 @@ msgstr "Kacheln"
 msgid "https://github.com/RRZE-Webteam/fau-studium-display"
 msgstr "https://github.com/RRZE-Webteam/fau-studium-display"
 
-#: templates/degree-program-full.php:1095
+#: templates/degree-program-full.php:1089
 msgid "Image sources"
 msgstr "Bildnachweise"
 
@@ -243,7 +243,7 @@ msgstr ""
 msgid "Information on standard application and enrolment deadlines"
 msgstr "Informationen zu den regulären Bewerbungs- und Einschreibefristen"
 
-#: templates/degree-program-full.php:968
+#: templates/degree-program-full.php:962
 msgid "International"
 msgstr "Internationale"
 
@@ -251,7 +251,7 @@ msgstr "Internationale"
 msgid "Language"
 msgstr "Sprache"
 
-#: templates/degree-program-full.php:1084
+#: templates/degree-program-full.php:1078
 msgid "Last modified"
 msgstr "Zuletzt aktualisiert"
 
@@ -279,7 +279,7 @@ msgstr "Importierte Studiengänge verwalten"
 msgid "More filter options"
 msgstr "Mehr Filteroptionen"
 
-#: templates/degree-program-full.php:964
+#: templates/degree-program-full.php:958
 msgid "More than 275"
 msgstr "Mehr als 275"
 
@@ -332,7 +332,7 @@ msgstr ""
 msgid "Page %d"
 msgstr "Seite %d"
 
-#: templates/degree-program-full.php:971
+#: templates/degree-program-full.php:965
 msgid "partnerships"
 msgstr "Partnerschaften"
 
@@ -471,6 +471,10 @@ msgstr "Studienort"
 msgid "Subject groups"
 msgstr "Fächergruppen"
 
+#: templates/degree-program-full.php:778
+msgid "Subject specific advice"
+msgstr "Fachstudienberatung"
+
 #: includes/Settings.php:53 includes/Settings.php:166
 msgid "Sync"
 msgstr "Sync"
@@ -509,7 +513,7 @@ msgstr ""
 "Dieses Plugin ist nicht kompatibel mit FAU Studium Display und kann daher "
 "nicht aktiviert werden."
 
-#: templates/degree-program-full.php:975
+#: templates/degree-program-full.php:969
 msgid "to industry"
 msgstr "mit der Wirtschaft"
 

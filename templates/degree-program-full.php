@@ -253,18 +253,18 @@ if (in_array('about', $items)
     || in_array('special_features', $items)
     || in_array('combinations', $items)) {
     $content_fields_all = [
-        'content.structure',
-        'content.specializations',
-        'content.qualities_and_skills',
-        'content.why_should_study',
-        'content.career_prospects',
+        'structure',
+        'specializations',
+        'qualities_and_skills',
+        'why_should_study',
+        'career_prospects',
         'links.downloads',
-        'content.special_features',
+        'special_features',
         'combinations'
     ];
     $content_fields     = array_intersect($content_fields_all, $items);
 
-    if (in_array('content.structure', $items)
+    if (in_array('structure', $items)
         && ! empty($data[ 'structure' ])
         && ! empty($data[ 'url' ])) {
 
@@ -276,7 +276,7 @@ if (in_array('about', $items)
     $content       = '<div class="width-large"><div class="wp-block-fau-elemental-fau-meta-headline" id="' . $content_id . '">' . $content_title . '</div>'
                      . '<div class="program-details width-small">';
 
-    if (in_array('content.about', $items)) {
+    if (in_array('about', $items)) {
         $content .= '<h2>' . ($labels[ 'about' ] ?? 'about') . '</h2><div itemprop="description">' . do_shortcode(
                 $data[ 'about' ]
             ) . '</div>';
@@ -742,8 +742,9 @@ if (in_array('student_advice', $items) || in_array('subject_specific_advice', $i
 
     $student_advice_img       = $constants[ 'general-student-advice-image' ] ?? '';
     $student_advice_text      = $descriptions[ 'main_student_advice' ] ?? '';
-    $student_advice_link_text = $data[ 'student_advice' ][ 'link_text' ] ?? '';
-    $student_advice_link_url  = $data[ 'student_advice' ][ 'link_url' ] ?? '';
+    $student_advice_link_text = $data['settings']['links']['student_advice'][ 'link_text' ] ?? $data['settings']['links']['student_advice'][ 'name' ] ?? '';
+    $student_advice_link_url  = $data['settings']['links']['student_advice'][ 'link_url' ] ?? '';
+
     if ( ! empty($student_advice_link_text) && ! empty($student_advice_link_url)) {
         $advice_buttons[] = sprintf(
             '{"id":"","title":"%1$s","description":"%2$s","url":"%3$s","facultyColor":"default"}',
@@ -762,8 +763,8 @@ if (in_array('student_advice', $items) || in_array('subject_specific_advice', $i
         }
     }*/
     $subject_specific_advice_text      = $descriptions[ 'subject_specific_advice' ] ?? '';
-    $subject_specific_advice_link_text = ! empty($data[ 'subject_specific_advice' ][ 'link_text' ]) ? $data[ 'subject_specific_advice' ][ 'link_text' ] : (! empty($data[ 'subject_specific_advice' ][ 'name' ]) ? $data[ 'subject_specific_advice' ][ 'name' ] : '');
-    $subject_specific_advice_link_url  = $data[ 'subject_specific_advice' ][ 'link_url' ] ?? '';
+    $subject_specific_advice_link_text = $data[ 'subject_specific_advice' ][0][ 'link_text' ] ?? $data[ 'subject_specific_advice' ][0][ 'name' ] ?? '';
+    $subject_specific_advice_link_url  = $data[ 'subject_specific_advice' ][0][ 'link_url' ] ?? '';
     if ( ! empty($subject_specific_advice_link_text) && ! empty($subject_specific_advice_link_url)) {
         $advice_buttons[] = sprintf(
             '{"id":"","title":"%1$s","description":"%2$s","url":"%3$s","facultyColor":"default"}',
@@ -773,22 +774,15 @@ if (in_array('student_advice', $items) || in_array('subject_specific_advice', $i
         );
     }
 
-    $program_coordinator_text         = $descriptions[ 'program_coordinator' ] ?? '';
-    $program_coordinator_link_text    = $labels[ 'program_coordinator' ] ?? '';
-    $program_coordinator_link_url_raw = $data[ 'degree_program_coordinator_org_id' ] ?? '';
-    if (str_starts_with($program_coordinator_link_url_raw, 'http')) {
-        $program_coordinator_link_url = esc_url($program_coordinator_link_url_raw);
-    } elseif ( ! empty($program_coordinator_link_url_raw)) {
-        $program_coordinator_link_url = 'https://faudir.fau.de/public/person/' . $program_coordinator_link_url_raw;
-    } else {
-        $program_coordinator_link_url = $subject_specific_advice_link_url;
-    }
-    if ( ! empty($subject_specific_advice_link_text) && ! empty($subject_specific_advice_link_url)) {
+    $subject_study_advice_text = $data['subject_study_advice_description'] ?? '';
+    $subject_study_advice_link_text = __('Subject specific advice', 'fau-studium-display');
+    $subject_study_advice_link_url = $data['subject_study_advice_url'] ?? '';
+    if ( ! empty($subject_study_advice_text) && ! empty($subject_study_advice_link_url)) {
         $advice_buttons[] = sprintf(
             '{"id":"","title":"%1$s","description":"%2$s","url":"%3$s","facultyColor":"default"}',
-            $program_coordinator_link_text,
-            $program_coordinator_text,
-            $program_coordinator_link_url
+            $subject_study_advice_link_text,
+            $subject_study_advice_text,
+            $subject_study_advice_link_url
         );
     }
 
