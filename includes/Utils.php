@@ -587,7 +587,6 @@ class Utils
                 $data['content']['structure']['description'] = $program_meta['structure'][0] ?? '';
                 $data['content']['specializations']['description'] = $program_meta['specializations'][0] ?? '';
                 $data['content']['qualities_and_skills']['description'] = $program_meta['qualities_and_skills'][0] ?? '';
-                $data['content']['why_should_study']['description'] = $program_meta['why_should_study'][0] ?? '';
                 $data['content']['career_prospects']['description'] = $program_meta['career_prospects'][0] ?? '';
                 $data['content']['content_related_master_requirements'] = $program_meta['content_related_master_requirements'][0] ?? '';
                 $data['details_and_notes'] = $program_meta['details_and_notes'][0] ?? '';
@@ -730,7 +729,6 @@ class Utils
                 $data['content']['structure']['description'] = $program_meta['structure_en'][0] ?? '';
                 $data['content']['specializations']['description'] = $program_meta['specializations_en'][0] ?? '';
                 $data['content']['qualities_and_skills']['description'] = $program_meta['qualities_and_skills_en'][0] ?? '';
-                $data['content']['why_should_study']['description'] = $program_meta['why_should_study_en'][0] ?? '';
                 $data['content']['career_prospects']['description'] = $program_meta['career_prospects_en'][0] ?? '';
                 $data['content']['special_features']['description'] = $program_meta['special_features_en'][0] ?? '';
                 $data['content']['content_related_master_requirements'] = $program_meta['content_related_master_requirements_en'][0] ?? '';

@@ -23,7 +23,7 @@ if (empty($data)) {
     return;
 }
 
-print "<pre>"; var_dump($data); print "</pre>";
+//print "<pre>"; var_dump($data); print "</pre>";
 
 $theme_family        = Utils::getThemeFamily() != 'fau-elemental' ? '-default' : '';
 $theme_family        = Utils::getThemeFamily();
@@ -247,7 +247,6 @@ if (in_array('about', $items)
     || in_array('structure', $items)
     || in_array('specializations', $items)
     || in_array('qualities_and_skills', $items)
-    || in_array('why_should_study', $items)
     || in_array('career_prospects', $items)
     || in_array('links.downloads', $items)
     || in_array('special_features', $items)
@@ -256,7 +255,6 @@ if (in_array('about', $items)
         'structure',
         'specializations',
         'qualities_and_skills',
-        'why_should_study',
         'career_prospects',
         'links.downloads',
         'special_features',
@@ -338,11 +336,11 @@ if (in_array('about', $items)
             }
             $link_buttons = implode('', $links_downloads);
 
-            $content_html .= '<!-- wp:rrze-elements/collapse {"hstart":3,"title":"' . ($labels[ $field_name ] ?? $field_name) . '","jumpName":"' . sanitize_title(
-                    $labels[ $field_name ] ?? $field_name
+            $content_html .= '<!-- wp:rrze-elements/collapse {"hstart":3,"title":"' . ($strings['links'][ 'handbook_regulations' ]['label'] ?? 'Module handbook and examination regulations') . '","jumpName":"' . sanitize_title(
+                    ($strings['links'][ 'handbook_regulations' ]['label'] ?? 'Module handbook and examination regulations')
                 ) . '","isCustomJumpname":true} --><!-- wp:paragraph -->';
 
-            $content_html .= $labels[ 'text_module_handbook' ] ?? '';
+            $content_html .= $strings['links'][ 'handbook_regulations' ]['text'] ?? '';
 
             $content_html .= do_blocks($link_buttons);
 
@@ -741,9 +739,9 @@ if (in_array('student_advice', $items) || in_array('subject_specific_advice', $i
     $advice_buttons = [];
 
     $student_advice_img       = $constants[ 'general-student-advice-image' ] ?? '';
-    $student_advice_text      = $descriptions[ 'main_student_advice' ] ?? '';
-    $student_advice_link_text = $data['settings']['links']['student_advice'][ 'link_text' ] ?? $data['settings']['links']['student_advice'][ 'name' ] ?? '';
-    $student_advice_link_url  = $data['settings']['links']['student_advice'][ 'link_url' ] ?? '';
+    $student_advice_text      = $strings['links']['student_advice']['description'] ?? '';
+    $student_advice_link_text = $strings['links']['student_advice'][ 'link_text' ] ?? $strings['links']['student_advice'][ 'name' ] ?? '';
+    $student_advice_link_url  = $strings['links']['student_advice'][ 'link_url' ] ?? '';
 
     if ( ! empty($student_advice_link_text) && ! empty($student_advice_link_url)) {
         $advice_buttons[] = sprintf(

@@ -18,7 +18,6 @@ function get_output_fields($format = '') {
             'structure',
             'specializations',
             'qualities_and_skills',
-            'why_should_study',
             'career_prospects',
             'special_features',
             'combinations',
@@ -315,12 +314,6 @@ function get_labels ($lang = 'de', $task = 'labels') {
                 'en' => 'Which qualities and skills do I need?'
             ]
         ],
-        'why_should_study' => [
-            'labels' => [
-                'de' => 'Gute Gründe für ein Studium an der FAU',
-                'en' => 'Why should I study at FAU?'
-            ]
-        ],
         'career_prospects' => [
             'labels' => [
                 'de' => 'Welche beruflichen Perspektiven stehen mir offen?',
@@ -331,12 +324,6 @@ function get_labels ($lang = 'de', $task = 'labels') {
             'labels' => [
                 'de' => 'Besondere Hinweise',
                 'en' => 'Special features'
-            ]
-        ],
-        'testimonials' => [
-            'labels' => [
-                'de' => 'Erfahrungsberichte',
-                'en' => 'Testimonials'
             ]
         ],
         'info_internationals_link' => [
@@ -726,8 +713,8 @@ function get_labels ($lang = 'de', $task = 'labels') {
         ],
         'links.downloads' => [
             'labels' => [
-                'de' => 'Wo finde ich Modulhandbuch und Prüfungsordnung?',
-                'en' => 'Where can I find the module handbook and the examination regulations?'
+                'de' => 'Links: Downloads',
+                'en' => 'Links: Downloads'
             ]
         ],
         'additional_information' => [

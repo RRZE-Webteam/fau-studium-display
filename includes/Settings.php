@@ -395,7 +395,7 @@ class Settings
             . '<button id="import-selected-button" class="button button-primary">' . __('Import selected', 'fau-studium-display') . '</button>';
         foreach ($programs as $program) {
             if (in_array($program['id'], $imported_ids)) continue;
-            $title = esc_attr($program['title_'.$language] . (isset($program['degree_abbreviation_'.$language]) ? ' (' . $program['degree_abbreviation_'.$language] . ')' : ''));
+            $title = esc_attr($program['title_'.$language]);
 
             $output .= '<div class="program-item add-program" data-program_id="' . $program['id'] . '">'
                        . '<div class="program-check"><input type="checkbox" value="1" name="batch-import[' . $program['id'] . ']" id="batch-import-' . $program['id'] . '" data-id="' . $program['id'] . '">' . '</div>'
