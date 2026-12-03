@@ -97,18 +97,20 @@ function activation()
 function deactivation()
 {
 
-    $programs = get_posts([
-        'post_type' => 'degree-program',
-        'numberposts' => -1,
-        'post_status' => 'any'
-    ]);
+    if (!Utils::is_degree_program_editor_active()) {
+        $programs = get_posts([
+                                  'post_type'   => 'degree-program',
+                                  'numberposts' => -1,
+                                  'post_status' => 'any'
+                              ]);
 
-    foreach ($programs as $post) {
-        wp_delete_post($post->ID, true);
-    }
+        foreach ($programs as $post) {
+            wp_delete_post($post->ID, true);
+        }
 
-    if (wp_next_scheduled('fau_studium_display_sync_programs')) {
-        wp_clear_scheduled_hook('fau_studium_display_sync_programs');
+        if (wp_next_scheduled('fau_studium_display_sync_programs')) {
+            wp_clear_scheduled_hook('fau_studium_display_sync_programs');
+        }
     }
 }
 

@@ -1259,4 +1259,8 @@ class Utils
 
         return $html;
     }
+
+    public static function is_degree_program_editor_active() {
+        return (is_plugin_active('FAU-Studium/fau-studium-editor.php') || is_plugin_active_for_network('FAU-Studium/fau-studium-editor.php'));
+    }
 }
