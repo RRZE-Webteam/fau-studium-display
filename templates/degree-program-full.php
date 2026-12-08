@@ -808,17 +808,17 @@ $useful_links = '';
 // Links: Organizational
 if (in_array('links.organizational', $items)) {
     $fields_organizational = [
-        'start_of_semester',
+        'infos_semester_start',
         'semester_dates',
-        'semester_fee',
+        'semester_fees',
         'service_centers',
-        'abroad_opportunities',
+        'going_abroad',
     ];
     $links_organizational  = [];
     foreach ($fields_organizational as $item) {
-        if ( ! empty($data[ $item ][ 'link_text' ])
-             && ! empty($data[ $item ][ 'link_url' ])) {
-            $links_organizational[ $item ] = '<a href="' . $data[ $item ][ 'link_url' ] . '">' . $data[ $item ][ 'link_text' ] . '</a>';
+        if ( ! empty($data['settings']['links'][ $item ][ 'link_text' ])
+             && ! empty($data['settings']['links'][ $item ][ 'link_url' ])) {
+            $links_organizational[ $item ] = '<a href="' . $data['settings']['links'][ $item ][ 'link_url' ] . '">' . $data['settings']['links'][ $item ][ 'link_text' ] . '</a>';
         }
     }
     if ( ! empty($links_organizational)) {
@@ -884,10 +884,15 @@ if (in_array('links.additional_information', $items)) {
                 }
                 break;
             case 'examinations_office':
+                if ( ! empty($data[ $item ][0][ 'link_text' ])
+                     && ! empty($data[ $item ][0][ 'link_url' ])) {
+                    $links_additional[ $item ] = '<a href="' . $data[ $item ][0][ 'link_url' ] . '">' . $data[ $item ][0][ 'link_text' ] . '</a>';
+                }
+                break;
             case 'student_initiatives':
-                if ( ! empty($data[ $item ][ 'link_text' ])
-                     && ! empty($data[ $item ][ 'link_url' ])) {
-                    $links_additional[ $item ] = '<a href="' . $data[ $item ][ 'link_url' ] . '">' . $data[ $item ][ 'link_text' ] . '</a>';
+                if ( ! empty($data['settings']['links'][ $item ][ 'link_text' ])
+                     && ! empty($data['settings']['links'][ $item ][ 'link_url' ])) {
+                    $links_additional[ $item ] = '<a href="' . $data['settings']['links'][ $item ][ 'link_url' ] . '">' . $data['settings']['links'][ $item ][ 'link_text' ] . '</a>';
                 }
                 break;
             case 'faculty':
