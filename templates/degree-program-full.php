@@ -322,19 +322,26 @@ if (in_array('about', $items)
         }
         if ($field == 'links.downloads') {
             $fields_downloads = [
+                'examination_regulations',
+                'study_plan',
                 'module_handbook',
-                'examination_regulations'
             ];
             $links_downloads  = [];
             foreach ($fields_downloads as $item) {
                 if ( ! empty($data[ $item ])) {
-                    $links_downloads[ $item ] = '<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a href="' . $data[ $item ] . '" class="wp-block-button__link wp-element-button">' . ($labels[ $item ] ?? $item) . '</a></div><!-- /wp:button --></div><!-- /wp:buttons -->';
+                    $dl_type = (str_contains($data[ $item ], '.pdf') ? ' (PDF)' : '');
+                    $links_downloads[ $item ] = '<li><a href="' . $data[ $item ]. '" class="">' . ($labels[ $item ] ?? $item)  . $dl_type . '</a></li>';
                 }
             }
             if (empty($links_downloads)) {
                 continue;
             }
             $link_buttons = implode('', $links_downloads);
+            
+            $button_all_documents = '';
+            if (!empty($data['all_study_documents'])) {
+                $button_all_documents = '<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a href="' . $data['all_study_documents'] . '" class="wp-block-button__link wp-element-button">' . ($labels[ 'all_study_documents' ] ?? 'all_study_documents') . '</a></div><!-- /wp:button --></div><!-- /wp:buttons -->';
+            }
 
             $content_html .= '<!-- wp:rrze-elements/collapse {"hstart":3,"title":"' . ($strings['links'][ 'handbook_regulations' ]['label'] ?? 'Module handbook and examination regulations') . '","jumpName":"' . sanitize_title(
                     ($strings['links'][ 'handbook_regulations' ]['label'] ?? 'Module handbook and examination regulations')
@@ -342,7 +349,7 @@ if (in_array('about', $items)
 
             $content_html .= $strings['links'][ 'handbook_regulations' ]['text'] ?? '';
 
-            $content_html .= do_blocks($link_buttons);
+            $content_html .= '<ul class="wp-block-list">' . $link_buttons . '</ul>' . $button_all_documents;
 
             $content_html .= '<!-- /wp:paragraph --><!-- /wp:rrze-elements/collapse -->';
         }
@@ -352,9 +359,6 @@ if (in_array('about', $items)
     $content      .= do_blocks($content_html);
     $content      .= '</div></div>';
 
-    /*$quicklinks[0] = '<!-- wp:button -->
-                <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#' . $content_id . '">' . $content_title . '</a></div>
-                <!-- /wp:button -->';*/
     $quicklinks[ 0 ] = '{"id":"","title":"' . $content_title . '","description":"","url":"#' . $content_id . '","facultyColor":"default"}';
 } else {
     $content = '';
@@ -377,7 +381,6 @@ if (in_array('videos', $items) && ! empty($data[ 'videos' ])) {
 // Admission Requirements and Application
 if (in_array('admission_requirements_application', $items)) {
     $admission_requirements      = [];
-    $application_process_buttons = [];
     $admission_more = [];
     if ( ! empty($data[ 'adm_req_bachelor_teaching' ][0])) {
         $bt_url = $data[ 'adm_req_bachelor_teaching' ][0][ 'link_url' ] ?? '';
@@ -387,10 +390,7 @@ if (in_array('admission_requirements_application', $items)) {
         }
         $admission_requirements[ 'bachelor_teaching' ] = $labels[ '1st_semester' ] . ': ' . $bt_link_text;
         $admission_more['bachelor_teaching'] =  '<a href="' . $bt_url . '">' . __('Application for the first semester – German applicants', 'fau-studium-display') . '</a><br />' . __('Information on standard application and enrolment deadlines', 'fau-studium-display');
-        $application_process_buttons[] = [
-            'text' => $labels[ 'how_to_apply_1st_semester' ],
-            'url'  => $bt_url,
-        ];
+        $application_process_buttons[] = '{"id":"","title":"' . __('Application for the first semester – German applicants', 'fau-studium-display') . '","description":"","url":"' . $bt_url . '","facultyColor":"default"}';
     }
     if ( ! empty($data[ 'adm_req_bachelor_teaching_higher' ] [0])) {
         $bth_url = $data['adm_req_bachelor_teaching'][0]['link_url'] ??'';
@@ -400,26 +400,20 @@ if (in_array('admission_requirements_application', $items)) {
         }
         $admission_requirements[ 'teaching_degree_higher_semester' ] = $labels[ 'higher_semesters' ] . ': ' . $bth_link_text;
         $admission_more['bachelor_teaching_higher'] =  '<a href="' . $bth_url . '">' . __('Application for a higher semester – German applicants', 'fau-studium-display') . '</a><br />' . __('Information on admission requirements and the application process for entry into a higher semester', 'fau-studium-display');
-        $application_process_buttons[] = [
-            'text' => $labels[ 'how_to_apply_higher_semester' ],
-            'url'  => $bth_url,
-        ];
+        $application_process_buttons[] = '{"id":"","title":"' . __('Application for a higher semester – German applicants', 'fau-studium-display') . '","description":"","url":"' . $bth_url . '","facultyColor":"default"}';
     }
-    if ( ! empty($data[ 'adm_req_master' ])) {
-        $m_url = $data[ 'adm_req_master' ][0][ 'link_url' ] ?? '';
+
+    if ( ! empty($data[ 'adm_req_master' ][0][ 'link_url' ])) {
+        $m_url = $data[ 'adm_req_master' ][0][ 'link_url' ];
         $m_link_text = !empty($data[ 'adm_req_master' ][0][ 'link_text' ]) ? $data[ 'adm_req_master' ][0][ 'link_text' ] : $data[ 'adm_req_master' ][0][ 'name' ];
-        if (!empty($m_url)) {
-            $m_link_text = '<a href="' . $m_url . '">' . $m_link_text . '</a>';
-        }
+        $m_link_text = '<a href="' . $m_url . '">' . $m_link_text . '</a>';
         $admission_requirements[ 'master' ] = 'Master: ' . $m_link_text;
         $admission_more['master'] =  '<a href="' . $m_url . '">' . __('Application for the Master’s degree program – German applicants', 'fau-studium-display') . '</a><br />' . __('Information on standard application and enrolment deadlines', 'fau-studium-display');
-        $application_process_buttons[]      = [
-            'text' => $labels[ 'how_to_apply' ],
-            'url'  => $m_url,
-        ];
+        $application_process_buttons[] = '{"id":"","title":"' . __('Application for the Master’s degree program – German applicants', 'fau-studium-display') . '","description":"","url":"' . $m_url . '#","facultyColor":"default"}';
     }
     if ( ! empty($strings['links'][ 'notes_for_international_applicants' ][ 'link_url' ])) {
         $admission_more['internationals'] = '<a href="' . $strings['links'][ 'notes_for_international_applicants' ][ 'link_url' ] . '">' . $strings['links'][ 'notes_for_international_applicants' ][ 'link_text' ] . '</a><br />' . __('Information on applications, proof of language proficiency, deadlines, fees and other requirements', 'fau-studium-display');
+        $application_process_buttons[] = '{"id":"","title":"' . $strings['links'][ 'notes_for_international_applicants' ][ 'link_text' ] . '","description":"","url":"' . $strings['links'][ 'notes_for_international_applicants' ][ 'link_url' ] . '","facultyColor":"default"}';
     }
 
     if (empty($data[ 'application_periods' ])) {
@@ -493,9 +487,6 @@ if (in_array('admission_requirements_application', $items)) {
         $admission_requirements_application_title = ($labels[ 'application_for_program' ] ?? 'application_for_program');
         $admission_requirements_application_id    = sanitize_title($admission_requirements_application_title);
         $admission_requirements_application       .= '<div class="program-admission width-small"><h2>' . ($labels[ 'admission_requirements_application' ] ?? 'admission_requirements_application') . '</h2>';
-        /*$quicklinks[2] = '<!-- wp:button -->
-            <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#' . $admission_requirements_application_id . '">' . $admission_requirements_application_title . '</a></div>
-            <!-- /wp:button -->';*/
         $quicklinks[ 2 ]                    = '{"id":"","title":"' . $admission_requirements_application_title . '","description":"","url":"#' . $admission_requirements_application_id . '","facultyColor":"default"}';
         if (!empty($strings['links']['admission_intro']['text'])) {
             $admission_requirements_application .= $strings['links']['admission_intro']['text'];
@@ -573,18 +564,6 @@ $admission_requirements_application = str_replace('sizes="auto,', 'sizes="', $ad
 
 // Info Internationals
 if (in_array('info_internationals_link', $items)) {
-    /*if ($theme_family == 'fau-elemental') {
-        $cta_internationals = do_blocks('<!-- wp:group {"className":"is-style-dark","layout":{"type":"constrained"}} -->
-            <div class="width-full wp-block-group is-style-dark">
-            <!-- wp:fau-elemental/fau-big-teaser {
-            "headline":"' . ($labels['how_to_apply_internationals_title'] ?? 'how_to_apply_internationals_title') . '",
-            "teaserText":"' . ($labels['all_information_internationals'] ?? 'all_information_internationals') . '",
-            "linkText":"' . ($labels['button_internationals'] ?? 'button_internationals') . '",
-            "linkUrl":"' . ($data['notes_for_international_applicants']['link_url'] ?? '') . '",
-            "image":{"url":"' . $constants['internationals-image'] . '","alt":""}
-            } /--></div>
-            <!-- /wp:group -->');
-    } else {*/
     $cta_internationals = '<div class="width-medium">'
                           . do_blocks(
                               '<!-- wp:rrze-elements/cta {
@@ -597,7 +576,6 @@ if (in_array('info_internationals_link', $items)) {
             } /-->'
                           )
                           . '</div>';
-    /*}*/
 } else {
     $cta_internationals = '';
 }
@@ -628,11 +606,6 @@ if (in_array('apply_now_link', $items) && ! empty($data[ 'apply_now_link' ][ 'li
                 $image_credits[ $apply_now_image ] = esc_html($exif[ 'COMPUTED' ][ 'Copyright' ]);
             }
         }
-        /*$apply_now_button_html = sprintf('<!-- wp:buttons {"className":"apply-now-button","layout":{"type":"flex","justifyContent":"center"}} --><div class="wp-block-buttons apply-now-button"><!-- wp:button {"className":"is-style-primary"} --><div class="wp-block-button is-style-primary"><a class="wp-block-button__link wp-element-button" href="%1$s">%2$s</a></div><!-- /wp:button --></div><!-- /wp:buttons -->',
-            $apply_now_link_url,
-            $apply_now_link_text
-        );
-        $apply_now_button = do_blocks($apply_now_button_html);*/
         $quicklinks[ 99 ] = '{"id":"","title":"' . $apply_now_link_text . '","description":"","url":"' . $apply_now_link_url . '","facultyColor":"default"}';
     }
 }
@@ -641,101 +614,6 @@ if (in_array('apply_now_link', $items) && ! empty($data[ 'apply_now_link' ][ 'li
 $student_advice = '';
 if (in_array('student_advice', $items) || in_array('subject_specific_advice', $items)) {
     $class_student_advice = $theme_family == 'fau-elemental' ? '' : ' width-large ';
-
-    /*$student_advice = '<div class="' . $class_student_advice . 'wp-block-group is-style-dark is-layout-constrained wp-block-group-is-layout-constrained"><section class="fau-list-item wp-block-fau-elemental-fau-teaser-grid"><div class="fau-teaser-grid teaser-grid layout-2s layout-2s-left">';
-
-    // Button Student Advice
-    if (in_array('student_advice', $items)) {
-        $student_advice_img       = $constants[ 'general-student-advice-image' ] ?? '';
-        $student_advice_text      = $descriptions[ 'main_student_advice' ] ?? '';
-        $student_advice_link_text = $data[ 'student_advice' ][ 'link_text' ] ?? '';
-        $student_advice_link_url  = $data[ 'student_advice' ][ 'link_url' ] ?? '';
-
-        if ( ! empty($student_advice_img . $student_advice_text . $student_advice_link_text . $student_advice_link_url)) {
-            $arialabledebyid = hash('md5', $student_advice_text);
-            $student_advice .= '<a class="teaser-item-link teaser-item" href="' . $student_advice_link_url . '">
-                <article class="post-teaser" tabindex="0" role="button" aria-labelledby="' . $arialabledebyid . '">
-                    <div class="teaser-image-wrapper">
-                        <div class="teaser-image">
-                            <img decoding="async" src="' . $constants[ 'general-student-advice-image' ] . '" alt="" loading="lazy">
-                        </div>
-                    </div>
-                    <div class="teaser-content-wrapper">
-                        <div class="teaser-content">
-                            <div class="content-column">
-                                <h2 class="clamp-3" id="' . $arialabledebyid . '">' . $student_advice_link_text . '</h2>
-                                <div class="excerpt clamp-3">
-                                    <span class="visually-hidden">' . $student_advice_text . '</span>
-                                    <span aria-hidden="true">' . $student_advice_text . '</span>
-                                </div>
-                            </div>
-                            <div class="button-teaser">
-                                <span class="wp-block-button__link icon-arrow-right">
-                                    <span class="screen-reader-text">' . sprintf(__('Read more about %s', 'fau-studium-display'), $student_advice_link_text) . '</span>
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-            </a>';
-            if ($student_advice_img !== '') {
-                $exif = exif_read_data($student_advice_img);
-                if ($exif && isset($exif['COMPUTED']['Copyright'])) {
-                    //Filters::pushCopyright(esc_html($exif['COMPUTED']['Copyright']), 0);
-                    $image_credits[$student_advice_img] = esc_html($exif['COMPUTED']['Copyright']);
-                }
-            }
-        }
-    }
-
-    // Button Subject Specific Student Advice
-    if (in_array('subject_specific_advice', $items)
-        && (! empty($data[ 'subject_specific_advice' ][ 'link_text' ]) || ! empty($data[ 'subject_specific_advice' ][ 'name' ]))
-        && ! empty($data[ 'subject_specific_advice' ][ 'link_url' ])) {
-        $subject_specific_advice_img = $constants[ 'specific-student-advice-image' ] ?? '';
-        if ($subject_specific_advice_img !== '') {
-            $exif = exif_read_data($subject_specific_advice_img);
-            if ($exif && isset($exif['COMPUTED']['Copyright'])) {
-                //Filters::pushCopyright(esc_html($exif['COMPUTED']['Copyright']), 0);
-                $image_credits[$subject_specific_advice_img] = esc_html($exif['COMPUTED']['Copyright']);
-            }
-        }
-        $subject_specific_advice_text = $descriptions[ 'subject_specific_advice' ] ?? '';
-        $subject_specific_advice_link_text = !empty($data[ 'subject_specific_advice' ][ 'link_text' ]) ? $data[ 'subject_specific_advice' ][ 'link_text' ] : (!empty($data[ 'subject_specific_advice' ][ 'name' ]) ? $data[ 'subject_specific_advice' ][ 'name' ] : '');
-        $subject_specific_advice_link_url  = $data[ 'subject_specific_advice' ][ 'link_url' ];
-        $arialabledebyid = hash('md5', $subject_specific_advice_text);
-
-        $student_advice .= '<a class="teaser-item-link teaser-item" href="' . $subject_specific_advice_link_url . '">
-                <article class="post-teaser" tabindex="0" role="button" aria-labelledby="' . $arialabledebyid . '">
-                    <div class="teaser-image-wrapper">
-                        <div class="teaser-image">
-                            <img decoding="async" src="' . $subject_specific_advice_img . '" alt="" loading="lazy">
-                        </div>
-                    </div>
-                    <div class="teaser-content-wrapper">
-                        <div class="teaser-content">
-                            <div class="content-column">
-                                <h2 class="clamp-3" id="' . $arialabledebyid . '">' . $subject_specific_advice_link_text . '</h2>
-                                <div class="excerpt clamp-3">
-                                    <span class="visually-hidden">' . $subject_specific_advice_text . '</span>
-                                    <span aria-hidden="true">' . $subject_specific_advice_text . '</span>
-                                </div>
-                            </div>
-                            <div class="button-teaser">
-                                <span class="wp-block-button__link icon-arrow-right">
-                                    <span class="screen-reader-text">' . sprintf(__('Read more about %s', 'fau-studium-display'), $subject_specific_advice_link_text) . '</span>
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-            </a>';
-    }
-
-    $student_advice .= '</div></section></div>';*/
-
-    //$student_advice = '<div class="' . $class_student_advice . 'wp-block-group is-style-dark is-layout-constrained wp-block-group-is-layout-constrained"><section class="fau-list-item wp-block-fau-elemental-fau-teaser-grid">';
-
     $advice_buttons = [];
 
     $student_advice_img       = $constants[ 'general-student-advice-image' ] ?? '';
@@ -752,14 +630,6 @@ if (in_array('student_advice', $items) || in_array('subject_specific_advice', $i
         );
     }
 
-    /*$subject_specific_advice_img = $constants[ 'specific-student-advice-image' ] ?? '';
-    if ($subject_specific_advice_img !== '') {
-        $exif = exif_read_data($subject_specific_advice_img);
-        if ($exif && isset($exif['COMPUTED']['Copyright'])) {
-            //Filters::pushCopyright(esc_html($exif['COMPUTED']['Copyright']), 0);
-            $image_credits[$subject_specific_advice_img] = esc_html($exif['COMPUTED']['Copyright']);
-        }
-    }*/
     $subject_specific_advice_text      = $descriptions[ 'subject_specific_advice' ] ?? '';
     $subject_specific_advice_link_text = $data[ 'subject_specific_advice' ][0][ 'link_text' ] ?? $data[ 'subject_specific_advice' ][0][ 'name' ] ?? '';
     $subject_specific_advice_link_url  = $data[ 'subject_specific_advice' ][0][ 'link_url' ] ?? '';
@@ -800,7 +670,6 @@ if (in_array('student_advice', $items) || in_array('subject_specific_advice', $i
         <!-- /wp:column --></div>
         <!-- /wp:columns --></div>'
     );
-    //$student_advice .= '</section></div>';
 
 }
 
@@ -836,7 +705,8 @@ if (in_array('links.organizational', $items)) {
 if (in_array('links.downloads', $items)) {
     $fields_downloads = [
         'module_handbook',
-        'examination_regulations'
+        'examination_regulations',
+        'info_brochure'
     ];
     $links_downloads  = [];
     foreach ($fields_downloads as $item) {
@@ -858,9 +728,6 @@ if (in_array('links.downloads', $items)) {
 if ( ! empty($student_advice . $useful_links)) {
     $student_advice_title = ($labels[ 'student_advice_more' ] ?? 'student_advice_more');
     $student_advice_id    = sanitize_title($student_advice_title);
-    /*$quicklinks[3] = '<!-- wp:button -->
-            <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#' . $student_advice_id . '">' . $student_advice_title . '</a></div>
-            <!-- /wp:button -->';*/
     $quicklinks[ 3 ] = '{"id":"","title":"' . $student_advice_title . '","description":"","url":"#' . $student_advice_id . '","facultyColor":"default"}';
 }
 
@@ -986,11 +853,10 @@ if (in_array('benefits', $items)) {
  * HTML Output
  */
 
-print Utils::get_faubox_file_list('https://faubox.rrze.uni-erlangen.de/getlink/fiKr9dCXhuL8Z8eoGiqC26/');
+//print Utils::get_faubox_file_list('https://faubox.rrze.uni-erlangen.de/getlink/fiKr9dCXhuL8Z8eoGiqC26/');
 
 ?>
-<section class="fau-studium-display degree-program-full" itemtype="https://schema.org/EducationalOccupationalProgram"
-         itemscope>
+<section class="fau-studium-display degree-program-full" itemtype="https://schema.org/EducationalOccupationalProgram" itemscope>
 
     <?php
     echo $thumbnail; ?>
@@ -1016,9 +882,12 @@ print Utils::get_faubox_file_list('https://faubox.rrze.uni-erlangen.de/getlink/f
         if ( ! empty($quicklinks)) {
             ksort($quicklinks);
             echo '<div class="quicklinks width-large">';
-            //echo do_blocks('<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"space-between","orientation":"horizontal"}} --><div class="wp-block-buttons">' . implode('', $quicklinks) . '</div><!-- /wp:buttons -->');
+            $quicklinks_style = '';
+            if (count($quicklinks) < 4) {
+                $quicklinks_style = '"teaserSize":"large",';
+            }
             echo do_blocks(
-                '<!-- wp:fau-elemental/fau-big-button {"items":[' . implode(
+                '<!-- wp:fau-elemental/fau-big-button {' . $quicklinks_style . '"items":[' . implode(
                     ',',
                     $quicklinks
                 ) . ']} /-->'
@@ -1042,6 +911,20 @@ print Utils::get_faubox_file_list('https://faubox.rrze.uni-erlangen.de/getlink/f
         // Admission
         if ( ! empty($admission_requirements_application)) {
             echo $admission_requirements_application;
+        }
+        if ( ! empty($application_process_buttons)) {
+            echo '<div class="quicklinks width-large">';
+            $application_style = '';
+            if (count($application_process_buttons) < 4) {
+                $application_style = '"teaserSize":"large",';
+            }
+            echo do_blocks(
+                '<!-- wp:fau-elemental/fau-big-button {' . $application_style . '"items":[' . implode(
+                    ',',
+                    $application_process_buttons
+                ) . ']} /-->'
+            );
+            echo '</div>';
         }
 
         // Apply now CTA

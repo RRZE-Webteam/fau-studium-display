@@ -406,14 +406,32 @@ function get_labels ($lang = 'de', $task = 'labels') {
         ],
         'examination_regulations' => [
             'labels' => [
-                'de' => 'Prüfungsordnungen',
-                'en' => 'Examination regulations'
+                'de' => 'Prüfungsordnung',
+                'en' => 'Examination regulation'
+            ]
+        ],
+        'examination_regulation' => [
+            'labels' => [
+                'de' => 'Prüfungsordnung',
+                'en' => 'Examination regulation'
+            ]
+        ],
+        'study_plan' => [
+            'labels' => [
+                'de' => 'Studienverlaufsplan',
+                'en' => 'Study plan'
             ]
         ],
         'module_handbook' => [
             'labels' => [
                 'de' => 'Modulhandbuch',
                 'en' => 'Module handbook'
+            ]
+        ],
+        'all_study_documents' => [
+            'labels' => [
+                'de' => 'Alle Prüfungsordnungen und Modulhandbücher',
+                'en' => 'All examination regulations and module handbooks'
             ]
         ],
         'url' => [

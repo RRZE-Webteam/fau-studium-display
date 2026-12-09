@@ -1104,18 +1104,27 @@ class Utils
     ): string {
 
         $api_url = self::get_faubox_api_url($url);
+
+        if ( is_wp_error( $api_url ) ) {
+            return '';
+        }
+
         $parts = wp_parse_url( $api_url );
+        $share_path = wp_parse_url( $url, PHP_URL_PATH );
 
         if (
             ! is_array( $parts ) ||
             ( $parts['scheme'] ?? '' ) !== 'https' ||
             ( $parts['host'] ?? '' ) !== 'faubox.rrze.uni-erlangen.de' ||
-            ! str_starts_with( $parts['path'] ?? '', '/wapi/filelink/' )
+            ! str_starts_with( $parts['path'] ?? '', '/wapi/filelink/' ) ||
+            ! is_string( $share_path ) ||
+            ! preg_match( '~^/getlink/([a-zA-Z0-9_-]+)/?$~', $share_path, $share_matches )
         ) {
             return '';
         }
 
-        $cache_key = 'faubox_' . md5( $api_url );
+        $share_id = $share_matches[1];
+        $cache_key = 'faubox_v2_' . md5( $api_url );
         $cached = get_transient( $cache_key );
 
         if ( false !== $cached ) {
@@ -1132,8 +1141,9 @@ class Utils
         // Rekursive Funktion.
         $render_directory = function (
             string $directory_url,
+            array $path_segments = [],
             int $depth = 0
-        ) use ( &$render_directory, $query ): string {
+        ) use ( &$render_directory, $query, $share_id ): string {
 
             if ( $depth > 10 ) {
                 return '';
@@ -1215,11 +1225,12 @@ class Utils
                 }
 
                 if ( $type === 'file' ) {
-                    $file_url = $item['resourceURL'] ?? '';
-
-                    if ( ! is_string( $file_url ) || $file_url === '' ) {
-                        continue;
-                    }
+                    $file_path = array_merge( $path_segments, [ $name ] );
+                    $file_url = 'https://faubox.rrze.uni-erlangen.de/dl/'
+                                . rawurlencode( $share_id )
+                                . '/'
+                                . implode( '/', array_map( 'rawurlencode', $file_path ) )
+                                . '?inline=true';
 
                     $html .= sprintf(
                         '<li><a href="%s">%s</a></li>',
@@ -1233,6 +1244,7 @@ class Utils
 
                     $children = $render_directory(
                         $subdirectory_url,
+                        array_merge( $path_segments, [ $name ] ),
                         $depth + 1
                     );
 

@@ -194,33 +194,6 @@
             }
         }
 
-        .program-admission {
-            background-color: var(--FAU-Col-FAU-Dunkelblau-12_5, #DFE2E7);
-            padding: 16px;
-            h2 {
-                color: var(--FAU_Col_FAU-Blau, #04316A);
-                font-size: var(--H-Heading-3, 1.5rem);
-                margin-top: 0;
-                padding-top: 0;
-            }
-            h3 {
-                font-size: var(--H-Heading-4, 1.25rem);
-            }
-            h4 {
-                font-size: var(--P-Body-Text, 1.125rem);
-                color: var(--FAU-Col-FAU-Schwarz-100);
-                margin-bottom: .5rem;
-                //font-weight: normal;
-            }
-            p {
-                margin: .5rem 0;
-            }
-            li {
-                padding: 0;
-                margin-bottom: .5rem;
-            }
-        }
-
         .student-advice-more {
             background-color: var(--FAU_Col_FAU-Blau, #04316A);
             margin-top: 48px;
